@@ -31,7 +31,7 @@ Environment variables:
   ALLOW_OFF_HOURS_POLL     Set to "true" to keep polling outside NST market hours
 """
 
-by
+
 
 NST = timezone(timedelta(hours=5, minutes=45))
 UPSTREAM_URL = os.getenv("UPSTREAM_NEPSE_API_URL", "").strip()
