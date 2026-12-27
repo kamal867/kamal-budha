@@ -31,15 +31,7 @@ Environment variables:
   ALLOW_OFF_HOURS_POLL     Set to "true" to keep polling outside NST market hours
 """
 
-import asyncio
-import os
-from contextlib import asynccontextmanager
-from datetime import datetime, timedelta, timezone
-from typing import Any, Dict, List
-
-import httpx
-from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
+by
 
 NST = timezone(timedelta(hours=5, minutes=45))
 UPSTREAM_URL = os.getenv("UPSTREAM_NEPSE_API_URL", "").strip()
