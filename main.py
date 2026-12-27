@@ -1,3 +1,22 @@
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+import asyncio
+import os
+from contextlib import asynccontextmanager
+from datetime import datetime, timedelta, timezone
+from typing import Any, Dict, List
+import httpx
+
+# [Rest of your imports and setup code]
+
+@app.get("/")
+def read_root():
+
+   return FileResponse("index.html")
+
+# [Keep the rest of your existing endpoints below]
+
 """
 NEPSE Hub Auto-Poller Backend (FastAPI)
 ---------------------------------------
@@ -134,20 +153,10 @@ app.add_middleware(
     allow_origins=["*"],
     allow_methods=["GET"],
     allow_headers=["*"],
-)
-
-
+) in
 @app.get("/")
-async def root():
-    return {
-        "service": "NEPSE Hub Auto-Poller API",
-        "market_status_nst": get_market_status_nst(),
-        "source": cache["source"],
-        "company_count": len(cache["companies"]),
-        "poll_seconds": POLL_SECONDS,
-        "last_updated_nst": cache["last_updated_nst"],
-        "last_error": cache["last_error"],
-    }
+def read_root():
+   return FileResponse("index.html")
 
 
 @app.get("/today-prices")
