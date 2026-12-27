@@ -145,7 +145,7 @@ app.add_middleware(
     allow_origins=["*"],
     allow_methods=["GET"],
     allow_headers=["*"],
-) in
+) 
 @app.get("/")
 def read_root():
    return FileResponse("index.html")
