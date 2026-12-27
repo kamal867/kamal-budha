@@ -9,7 +9,7 @@ from typing import Any, Dict, List
 import httpx
 
 # [Rest of your imports and setup code]
-
+app = FastAPI(title="NEPSE Hub Auto-Poller API", version="1.0.0", lifespan=lifespan)
 @app.get("/")
 def read_root():
 
@@ -138,7 +138,7 @@ async def lifespan(_: FastAPI):
         task.cancel()
 
 
-app = FastAPI(title="NEPSE Hub Auto-Poller API", version="1.0.0", lifespan=lifespan)
+
 
 app.add_middleware(
     CORSMiddleware,
